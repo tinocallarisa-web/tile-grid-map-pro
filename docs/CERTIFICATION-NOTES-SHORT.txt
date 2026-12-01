@@ -21,6 +21,7 @@ TESTING FREE (no licence)
    draws under a "Pro preview" notice; Power BI shows the banner, then the Upgrade bar.
    Reading view: free result, no notice.
 6. Click, Ctrl+click, right-click, keyboard. On-object: select tiles/labels/legend.
+7. Click an empty grey cell: selection stays; hover: "No data".
 
 TESTING PRO (licence or trial)
 All rows up to 30,000; Pro options apply with no notice; Custom TopoJSON: drop a file

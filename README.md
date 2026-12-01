@@ -26,6 +26,12 @@ Plus **Custom TopoJSON (Pro)**: drag and drop a TopoJSON file (longitude/latitud
 WGS84, max 5 MB) onto the visual. It is saved inside the `.pbix`. The visual makes
 no network requests.
 
+## New in 1.3.1
+
+- Buying Pro turns Pro on with either plan of the offer.
+- A click on an empty cell keeps the selection (hover: *No data*); the whole cell of a tile selects it.
+- Label and legend sizes in points, like the native visuals (9 pt by default); sharper squares and hexagons.
+
 ## New in 1.3
 
 - **Pick a range in the legend** — click a class, rule or category, or drag across the gradient: only the tiles in

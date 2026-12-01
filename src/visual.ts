@@ -1924,8 +1924,11 @@ export class Visual implements IVisual {
           if (idx < 0 || this.formatMode || !this.host.hostCapabilities.allowInteractions) return;
           e.preventDefault();
           const p = this._points.get(keys[idx])!;
+          // Centro de la tesela en coordenadas de pantalla con la matriz del SVG (con zoom en Desktop, el rect no basta).
+          const ctm = this.svg.getScreenCTM?.();
           const r = this.svg.getBoundingClientRect();
-          this.selectionManager.showContextMenu(this.idMenu(p.bucket.selIds), { x: r.left + p.cx, y: r.top + p.cy });
+          const pos = ctm ? { x: ctm.a * p.cx + ctm.c * p.cy + ctm.e, y: ctm.b * p.cx + ctm.d * p.cy + ctm.f } : { x: r.left + p.cx, y: r.top + p.cy };
+          this.selectionManager.showContextMenu(this.idMenu(p.bucket.selIds), pos);
           return;
         }
       }

@@ -5,7 +5,9 @@
 
 ## What's new in 1.3.1.0
 
-- **Empty cells** — hover one: *No data*. A click on it no longer clears your selection.
+- **Buying Pro** now turns Pro on with either plan of the offer.
+- **Selecting** — the whole cell of a tile selects it (small circles, Size). Empty cells: hover one, *No data*; a click on it no longer clears your selection.
+- **Right-click** on a tile of several rows opens the visual's menu.
 - **Sizes in points** — Label Font Size and legend Text Size work like in the native visuals (9 pt by default).
 - **Clearer map** — the lightest colour no longer looks like an empty cell; squares and hexagons are sharper.
 
@@ -17,6 +19,8 @@
 - **Style template** — Report theme (free) follows your report theme; six collection styles (Pro).
 - **Highlighting** — click another visual: the map keeps every tile and dims the ones that do not match.
 - **On the canvas** — with On-object interaction on in Desktop, click the tiles, the labels or the legend to format them right there.
+
+**Updating from 1.3.0:** Label Font Size and legend Text Size are now points, like the native visuals. A size you set by hand looks a third larger: lower it (e.g. 12 → 9).
 
 **Updating from 1.2:** reports keep their settings. The free colour ramp now follows the report theme instead of a fixed blue.
 

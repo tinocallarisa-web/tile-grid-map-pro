@@ -56,7 +56,7 @@
   <h1>Support — Tile Grid <span>Map Pro</span></h1>
   <p class="lead">Published by <strong>TCViz</strong> &nbsp;·&nbsp;
     <a href="mailto:support@tcviz.com">support@tcviz.com</a> &nbsp;·&nbsp; Version 1.3.1.0
-    &nbsp;·&nbsp; Documentation updated 22 November 2026</p>
+    &nbsp;·&nbsp; Documentation updated 1 December 2026</p>
 
   <h2>Video walkthrough</h2>
   <div class="video">
@@ -90,6 +90,8 @@
   <h2>What's new in 1.3.1</h2>
   <ul>
     <li><strong>Buying Pro turns Pro on</strong> with either of the offer's plans.</li>
+    <li><strong>Updating from 1.3.0:</strong> Label Font Size and legend Text Size are now points; a size you set by
+        hand looks a third larger — lower it (e.g. 12 → 9).</li>
     <li><strong>Selecting</strong>: a click on an empty cell no longer clears the selection (hover it: <em>No data</em>);
         the whole cell of a tile selects it, even a small circle.</li>
     <li><strong>Colour</strong>: the lightest colour of the default ramp no longer looks like an empty cell.</li>
@@ -425,7 +427,7 @@
   <h2>Keyboard navigation</h2>
   <table>
     <tr><th>Key</th><th>Action</th></tr>
-    <tr><td>Arrow keys</td><td>Move focus between tiles</td></tr>
+    <tr><td>Arrow keys</td><td>Move focus between tiles (the dashed focus outline shows only while you use the keyboard)</td></tr>
     <tr><td>Enter / Space</td><td>Select the focused tile</td></tr>
     <tr><td>Ctrl+Enter</td><td>Add the focused tile to the selection</td></tr>
     <tr><td>Esc</td><td>Clear the selection</td></tr>
@@ -440,7 +442,7 @@
     <tr><td><strong>Color Scale</strong></td><td>Scale Type (Sequential · Quantile (Pro) · Diverging (Pro) · Categorical (Pro)) · Color Min / Mid / Max (Pro) · No Data Color</td></tr>
     <tr><td><strong>Conditional Formatting</strong></td><td>Enable Rules (switch in the card header) · Rule 1 (operator) · Rule 2 (between range) · Rule 3 (operator, default &gt; 100)</td></tr>
     <tr><td><strong>Accessibility</strong></td><td>Show Cell Borders · Border Color · Border Width (0.1–3, a maximum) · Selected Ring Color · Selected Ring Width (1–5)</td></tr>
-    <tr><td><strong>Legend</strong></td><td>Show Legend · Position (Bottom / Top) · Font · Text Size · Text Color</td></tr>
+    <tr><td><strong>Legend</strong></td><td>Show Legend · Position (Bottom / Top) · Font · Text Size (6–18 pt) · Text Color</td></tr>
   </table>
   <p><strong>Conditional Formatting</strong> is the visual's own card of three rule-based
      colour rules (Rule 1 and Rule 3 compare with a value, Rule 2 tests a range). It is
@@ -568,7 +570,8 @@
 
   <div class="faq">
     <p class="q">I bought Pro but the features are still locked.</p>
-    <p>Sign out of Power BI Desktop and sign back in to refresh your licence
+    <p>Update the visual to 1.3.1 or later: earlier versions did not recognise the plan sold on AppSource.
+       Then sign out of Power BI Desktop and sign back in to refresh your licence
        status. The visual reads the licence after the first render and repaints with
        all rows once it arrives, so give it a moment.</p>
   </div>

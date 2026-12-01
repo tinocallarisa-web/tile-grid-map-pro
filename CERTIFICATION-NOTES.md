@@ -215,7 +215,9 @@ TESTING INSTRUCTIONS
      reading view it shows "Custom TopoJSON regions are not available" and no
      drop zone.
    - Click cross-filters; click again or click the background clears;
-     Ctrl+click multi-selects; right-click opens the context menu.
+     Ctrl+click multi-selects; right-click opens the context menu (visual
+     menu on a tile of several rows). A click on an empty grey cell keeps the
+     selection; hovering it shows "No data".
    - Keyboard: Tab into the visual, arrows, Enter/Space, Ctrl+Enter, Esc,
      Shift+F10.
 

@@ -142,7 +142,7 @@ does not do.
 
 | Field | Value |
 |---|---|
-| Plan ID | `tile-grid-map-pro-tcviz` — matched by `SP_IDENTIFIER` in `src/visual.ts` as the full Service ID (`publisher.offer.plan`), accepted by suffix |
+| Plan ID | `tile-grid-map-pro` (the plan on sale). Since 1.3.1.0 the code accepts it and `tile-grid-map-pro-tcviz` (`PLAN_IDS` in `src/visual.ts`), as the full Service ID (`publisher.offer.plan`) by suffix; 1.3.0.0 and earlier only accepted `-tcviz`, so buying did not turn Pro on |
 | Plan name | Tile Grid Map Pro |
 | Price | $9.99 per user |
 | Plan description | Unlocks the Target role (colour by variance against a plan), up to 30,000 rows, six collection styles, circle and hexagon tiles, your own scale colours, the quantile, diverging and categorical scales, the Size role, and custom TopoJSON regions saved inside the report. |
