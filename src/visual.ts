@@ -204,6 +204,9 @@ export class Visual implements IVisual {
 
   // Rendered points — the only source for hit-testing, tooltips and selection
   private _points: Map<string, Point> = new Map();
+  /** Media casilla de la rejilla (px): un clic dentro de la casilla cuenta aunque la forma sea más pequeña. 0 = sin rejilla. */
+  private _hitX = 0;
+  private _hitY = 0;
   private _orderedKeys: string[] = [];
   private _selectedKeys: Set<string> = new Set();
   private _focusKey = "";
@@ -604,6 +607,7 @@ export class Visual implements IVisual {
 
       while (this.svg.firstChild) this.svg.removeChild(this.svg.firstChild);
       this._points = new Map();
+      this._hitX = 0; this._hitY = 0;
       this._orderedKeys = [];
 
       // Con un estilo que pinta fondo (Ledger, Boardroom, Aurora…), el mapa deja un margen para no tocar el canto del
@@ -1062,6 +1066,7 @@ export class Visual implements IVisual {
     const colSpan = grid.cols + (hex ? 0.5 : 0);
     const pitchX = Math.min(vp.width / colSpan, drawH / (grid.rows * ratio));
     const pitchY = pitchX * ratio;
+    this._hitX = pitchX / 2; this._hitY = pitchY / 2;
 
     if (pitchX < 2 || pitchY < 2) {
       this.renderStatus(vp, status.length ? status : [this.t("UI_Enlarge", "Enlarge the visual to see the map.")]);
@@ -1781,9 +1786,29 @@ export class Visual implements IVisual {
     return ids && ids.length === 1 ? ids[0] : ({} as ISelectionId);
   }
 
+  /**
+   * Tesela bajo el puntero. Primero la forma pulsada; si no, la casilla de la rejilla que contiene el punto: con
+   * círculos, con el campo Size (formas al 30 %) o con hueco entre teselas, un clic dentro de la casilla pero fuera
+   * de la forma caía en el fondo y BORRABA la selección en vez de elegir la tesela (Tino, 01-12-2026: «después no
+   * puedo seleccionar otro, funcionamiento irregular»).
+   */
   private keyFromEvent(e: Event): string {
     const el = (e.target as Element)?.closest?.("[data-key]");
-    return el?.getAttribute("data-key") ?? "";
+    const k = el?.getAttribute("data-key");
+    if (k) return k;
+    const me = e as MouseEvent;
+    if (!this._hitX || !this._hitY || typeof me.clientX !== "number") return "";
+    const r = this.svg.getBoundingClientRect();
+    const x = me.clientX - r.left, y = me.clientY - r.top;
+    let mejor = "", dMin = Infinity;
+    this._points.forEach(p => {
+      const dx = Math.abs(x - p.cx), dy = Math.abs(y - p.cy);
+      if (dx <= this._hitX && dy <= this._hitY) {
+        const d = dx * dx + dy * dy;
+        if (d < dMin) { dMin = d; mejor = p.key; }
+      }
+    });
+    return mejor;
   }
 
   private bindPointerEvents(): void {
