@@ -206,6 +206,8 @@ export class Visual implements IVisual {
   private _points: Map<string, Point> = new Map();
   /** Media casilla de la rejilla (px): un clic dentro de la casilla cuenta aunque la forma sea más pequeña. 0 = sin rejilla. */
   private _hitX = 0;
+  /** El borde discontinuo de foco solo se pinta al navegar con el teclado (como :focus-visible), no tras un clic. */
+  private _focoTeclado = false;
   private _hitY = 0;
   private _orderedKeys: string[] = [];
   private _selectedKeys: Set<string> = new Set();
@@ -1798,8 +1800,13 @@ export class Visual implements IVisual {
     if (k) return k;
     const me = e as MouseEvent;
     if (!this._hitX || !this._hitY || typeof me.clientX !== "number") return "";
-    const r = this.svg.getBoundingClientRect();
-    const x = me.clientX - r.left, y = me.clientY - r.top;
+    // Coordenadas del SVG con la matriz de pantalla: Desktop escala la página (zoom) y getBoundingClientRect no basta.
+    const ctm = this.svg.getScreenCTM?.();
+    if (!ctm) return "";
+    const pt = this.svg.createSVGPoint();
+    pt.x = me.clientX; pt.y = me.clientY;
+    const loc = pt.matrixTransform(ctm.inverse());
+    const x = loc.x, y = loc.y;
     let mejor = "", dMin = Infinity;
     this._points.forEach(p => {
       const dx = Math.abs(x - p.cx), dy = Math.abs(y - p.cy);
@@ -1812,16 +1819,34 @@ export class Visual implements IVisual {
   }
 
   private bindPointerEvents(): void {
-    this.svg.addEventListener("click", (e: MouseEvent) => {
+    // La tesela se decide al PULSAR. Si Power BI repinta el visual entre pulsar y soltar (lo hace en Desktop tras una
+    // selección), el navegador entrega el clic al <svg> y no a la tesela: se perdía y el clic borraba la selección
+    // (Tino, 01-12-2026: el primero queda con el borde discontinuo y el segundo no se selecciona).
+    // Por eso la selección va con pointerdown/pointerup y no con "click": si los elementos cambian entre pulsar y
+    // soltar, el navegador entrega el clic al <svg> o no lo entrega; pointerup llega siempre.
+    let downKey = "", pulsado = false;
+    this.svg.addEventListener("pointerdown", (e: PointerEvent) => {
+      pulsado = e.button === 0;
+      this._focoTeclado = false;
+      downKey = pulsado ? this.keyFromEvent(e) : "";
+    });
+    this.svg.addEventListener("pointerup", (e: PointerEvent) => {
+      if (!pulsado) return;
+      pulsado = false;
       if (this.formatMode || !this.host.hostCapabilities.allowInteractions) return;   // en modo formato el clic elige qué formatear
-      const key = this.keyFromEvent(e);
+      const key = this.keyFromEvent(e) || downKey;
+      downKey = "";
       if (key) {
-        e.stopPropagation();
         this._focusKey = key;
         this.selectPoint(key, e.ctrlKey || e.metaKey);
       } else {
         this.clearSelection();
       }
+    });
+    this.svg.addEventListener("pointercancel", () => { pulsado = false; downKey = ""; });
+    this.svg.addEventListener("click", (e: MouseEvent) => {
+      if (this.formatMode || !this.host.hostCapabilities.allowInteractions) return;   // en modo formato el clic elige qué formatear
+      if (this.keyFromEvent(e)) e.stopPropagation();   // la selección ya la hizo pointerup
     });
 
     this.svg.addEventListener("contextmenu", (e: MouseEvent) => {
@@ -1852,6 +1877,7 @@ export class Visual implements IVisual {
   private bindKeyboard(): void {
     this.container.addEventListener("keydown", (e: KeyboardEvent) => {
       if (this._orderedKeys.length === 0) return;
+      this._focoTeclado = true;
       const keys = this._orderedKeys;
       let idx = keys.indexOf(this._focusKey);
 
@@ -1977,7 +2003,7 @@ export class Visual implements IVisual {
       const el = node as SVGElement;
       const key = el.getAttribute("data-key") ?? "";
       const selected = this._selectedKeys.has(key);
-      const focused = key === this._focusKey && document.activeElement === this.container;
+      const focused = this._focoTeclado && key === this._focusKey && document.activeElement === this.container;
       const atenuada = has ? !selected
         : this._enRango ? !this._enRango.has(key)
         : (this._hayResaltado && !this._points.get(key)?.bucket.hl);

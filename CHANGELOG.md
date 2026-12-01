@@ -12,9 +12,10 @@ This project follows the Power BI custom visual four-part versioning scheme
 ### Fixed
 - **Buying Pro did not turn Pro on.** The visual checked for the plan `tile-grid-map-pro-tcviz` while the offer sold
   the plan `tile-grid-map-pro`, so a buyer stayed on the free tier. Both plans now unlock Pro.
-- **Clicking a tile sometimes cleared the selection instead of selecting it.** With circles, with a *Size* field
-  (shapes down to 30 % of their cell) or with the gap between tiles, a click inside the cell but outside the shape
-  counted as a click on empty space. The whole cell now selects its tile, and shows its tooltip.
+- **After selecting a tile, clicking another one cleared the selection instead of selecting it**, and left a dashed
+  ring on the first one. The tile is now taken from where the button goes down and comes up, so a repaint by
+  Power BI in between no longer loses the click; the whole cell of a tile counts (circles, *Size*, gaps), with the
+  report zoomed too. The dashed focus ring only shows when you move with the keyboard.
 - **Right-click on a tile that adds up several rows** opened the menu for the first row only, so *Include*, *Exclude*
   and *Drill through* acted on one row of the tile. It now opens the visual's menu, as the other TCViz visuals do; a
   tile with a single row keeps its own menu.
