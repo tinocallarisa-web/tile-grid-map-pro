@@ -1154,7 +1154,9 @@ export class Visual implements IVisual {
         if (fullW < 1 || fullH < 1) continue;
 
         if (!b) {
-          rects.appendChild(makeShape(cx, cy, fullW, fullH, noData));
+          const vacia = makeShape(cx, cy, fullW, fullH, noData);
+          vacia.setAttribute("data-empty", "1");
+          rects.appendChild(vacia);
           continue;
         }
 
@@ -1295,6 +1297,8 @@ export class Visual implements IVisual {
         const [x0, x1, y0, y1] = f.bbox;
         this._points.set(key, { key, bucket: b, value, color, opacity, name: f.name, cx: (px(x0) + px(x1)) / 2, cy: (py(y0) + py(y1)) / 2 });
         this._orderedKeys.push(key);
+      } else {
+        path.setAttribute("data-empty", "1");
       }
       frag.appendChild(path);
     });
@@ -1819,34 +1823,19 @@ export class Visual implements IVisual {
   }
 
   private bindPointerEvents(): void {
-    // La tesela se decide al PULSAR. Si Power BI repinta el visual entre pulsar y soltar (lo hace en Desktop tras una
-    // selección), el navegador entrega el clic al <svg> y no a la tesela: se perdía y el clic borraba la selección
-    // (Tino, 01-12-2026: el primero queda con el borde discontinuo y el segundo no se selecciona).
-    // Por eso la selección va con pointerdown/pointerup y no con "click": si los elementos cambian entre pulsar y
-    // soltar, el navegador entrega el clic al <svg> o no lo entrega; pointerup llega siempre.
-    let downKey = "", pulsado = false;
-    this.svg.addEventListener("pointerdown", (e: PointerEvent) => {
-      pulsado = e.button === 0;
-      this._focoTeclado = false;
-      downKey = pulsado ? this.keyFromEvent(e) : "";
-    });
-    this.svg.addEventListener("pointerup", (e: PointerEvent) => {
-      if (!pulsado) return;
-      pulsado = false;
-      if (this.formatMode || !this.host.hostCapabilities.allowInteractions) return;   // en modo formato el clic elige qué formatear
-      const key = this.keyFromEvent(e) || downKey;
-      downKey = "";
-      if (key) {
-        this._focusKey = key;
-        this.selectPoint(key, e.ctrlKey || e.metaKey);
-      } else {
-        this.clearSelection();
-      }
-    });
-    this.svg.addEventListener("pointercancel", () => { pulsado = false; downKey = ""; });
+    this.svg.addEventListener("pointerdown", () => { this._focoTeclado = false; });
     this.svg.addEventListener("click", (e: MouseEvent) => {
       if (this.formatMode || !this.host.hostCapabilities.allowInteractions) return;   // en modo formato el clic elige qué formatear
-      if (this.keyFromEvent(e)) e.stopPropagation();   // la selección ya la hizo pointerup
+      const key = this.keyFromEvent(e);
+      if (key) {
+        e.stopPropagation();
+        this._focusKey = key;
+        this.selectPoint(key, e.ctrlKey || e.metaKey);
+      } else if (!(e.target as Element)?.closest?.("[data-empty]")) {
+        // Una casilla sin datos no es fondo: se dibuja como las demás y un clic en ella borraba la selección, que
+        // parecía «el segundo círculo no se selecciona» (Tino, 01-12-2026, diagnosticado en Desktop). No hace nada.
+        this.clearSelection();
+      }
     });
 
     this.svg.addEventListener("contextmenu", (e: MouseEvent) => {
