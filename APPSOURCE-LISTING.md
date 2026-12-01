@@ -147,6 +147,15 @@ does not do.
 | New plan (01-12-2026, with 1.3.1.0) | ID `tile-grid-map-pro-tcviz`, name **Tile Grid Pro**, $2.99/month or $29/year, same trial. When it is live: Stop sell on `tile-grid-map-pro` |
 | Price | $9.99 per user |
 | Plan description | Unlocks the Target role (colour by variance against a plan), up to 30,000 rows, six collection styles, circle and hexagon tiles, your own scale colours, the quantile, diverging and categorical scales, the Size role, and custom TopoJSON regions saved inside the report. |
+| Plan description (Tile Grid Pro) | see below (pasted into a rich editor that drops bold: lines start with an emoji) |
+
+```
+⭐ Pro adds up to 30,000 rows instead of the first 500
+🎯 Target: every tile coloured by its variance against plan
+🔷 Circle and hexagon tiles, a Size field, and quantile, diverging and categorical scales
+🗺️ Your own regions from a TopoJSON file
+✅ Six collection style templates and your own colours, and everything in the free version
+```
 
 ## Images
 
