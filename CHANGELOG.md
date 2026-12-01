@@ -12,9 +12,6 @@ This project follows the Power BI custom visual four-part versioning scheme
 ### Fixed
 - **Buying Pro did not turn Pro on.** The visual checked for the plan `tile-grid-map-pro-tcviz` while the offer sold
   the plan `tile-grid-map-pro`, so a buyer stayed on the free tier. Both plans now unlock Pro.
-- **Selecting a tile, then another, deselected instead (A yes, B no, C yes) and the selection did not reach the
-  other visuals reliably.** In Power BI Desktop every tile was sent with the same identity, so a click on another tile
-  read as a second click on the same one. Each tile now carries the identities of its own rows.
 - **After selecting a tile, clicking another one cleared the selection instead of selecting it**, and left a dashed
   ring on the first one. The tile is now taken from where the button goes down and comes up, so a repaint by
   Power BI in between no longer loses the click; the whole cell of a tile counts (circles, *Size*, gaps), with the
