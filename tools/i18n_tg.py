@@ -158,6 +158,7 @@ P = {
     "Region": ["Região", "Région", "Region", "Regione", "Regio", "Region", "地域", "区域", "지역", "Región"],
     "(+{0} more)": ["(+{0} mais)", "(+{0} de plus)", "(+{0} weitere)", "(+{0} altri)", "(+{0} meer)", "(+{0} więcej)", "(ほか {0} 件)", "(另有 {0} 项)", "(+{0}개 더)", "(+{0} más)"],
     "Location": ["Local", "Lieu", "Ort", "Località", "Locatie", "Lokalizacja", "場所", "位置", "위치", "Ubicación"],
+    "No data": ["Sem dados", "Aucune donnée", "Keine Daten", "Nessun dato", "Geen gegevens", "Brak danych", "データなし", "无数据", "데이터 없음", "Sin datos"],
     "No value": ["Sem valor", "Aucune valeur", "Kein Wert", "Nessun valore", "Geen waarde", "Brak wartości", "値なし", "无值", "값 없음", "Sin valor"],
     "Size": ["Tamanho", "Taille", "Größe", "Dimensione", "Grootte", "Rozmiar", "サイズ", "大小", "크기", "Tamaño"],
     "Colour rule": ["Regra de cor", "Règle de couleur", "Farbregel", "Regola di colore", "Kleurregel", "Reguła koloru", "色のルール", "颜色规则", "색 규칙", "Regla de color"],

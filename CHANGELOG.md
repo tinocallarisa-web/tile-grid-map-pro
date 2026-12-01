@@ -15,7 +15,10 @@ This project follows the Power BI custom visual four-part versioning scheme
 - **Clicking an empty cell cleared the selection.** Cells without data are drawn like the others, so a click on one
   looked like "the second tile does not get selected". It now does nothing; only a click outside the tiles clears.
   The whole cell of a tile counts as the tile (circles, *Size*, gaps, with the report zoomed too), and the dashed
-  focus ring only shows when you move with the keyboard.
+  focus ring only shows when you move with the keyboard. Hovering an empty cell says *No data*.
+- **Low values looked like empty cells.** The lightest colour of the default ramp was almost the grey of the cells
+  without data, so with skewed data (a few large values) the map looked empty. The ramp now starts at a visible tint
+  in every style; colours you set yourself do not change.
 - **Right-click on a tile that adds up several rows** opened the menu for the first row only, so *Include*, *Exclude*
   and *Drill through* acted on one row of the tile. It now opens the visual's menu, as the other TCViz visuals do; a
   tile with a single row keeps its own menu.

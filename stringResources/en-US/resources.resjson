@@ -165,5 +165,6 @@
   "UI_TtVariance": "Variance vs target",
   "UI_Blank": "(Blank)",
   "UI_Other": "Other",
-  "Visual_Desc_Category": "Group used by the Categorical colour scale (Pro): each tile takes the category with most rows"
+  "Visual_Desc_Category": "Group used by the Categorical colour scale (Pro): each tile takes the category with most rows",
+  "UI_TtNoData": "No data"
 }

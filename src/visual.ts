@@ -139,7 +139,9 @@ function mixHex(a: string, b: string, t: number): string {
 }
 function estilo(bg: string, text: string, axis: string, grid: string, acento: string, down: string, up: string,
                 oscuro: boolean, extra: Partial<MapTokens> = {}): MapTokens {
-  return { bg, text, axis, grid, lo: mixHex(bg, acento, oscuro ? 0.32 : 0.14), hi: acento, down, up,
+  // lo arranca visible (30 % del acento; 45 % en fondo oscuro): con 14 % el valor bajo era casi el gris de las casillas
+  // vacías y, con datos sesgados, el mapa parecía vacío (Tino, 01-12-2026).
+  return { bg, text, axis, grid, lo: mixHex(bg, acento, oscuro ? 0.45 : 0.30), hi: acento, down, up,
     mid: mixHex(bg, text, oscuro ? 0.22 : 0.06), empty: mixHex(bg, text, oscuro ? 0.12 : 0.08), ring: text, ...extra };
 }
 const STYLE_TOKENS: Record<string, MapTokens> = {
@@ -396,7 +398,7 @@ export class Visual implements IVisual {
     try { hi = ok(pal.getColor?.("tgm-sequential")?.value); } catch (_) { hi = undefined; }
     hi = hi ?? "#1A5276";
     return { text: ok(pal.foreground?.value) ?? "#252423", axis: ok(pal.foregroundNeutralSecondary?.value) ?? "#555555",
-      grid: "#CCCCCC", lo: mixHex("#FFFFFF", hi, 0.15), hi, down: ok(pal.negative?.value) ?? "#C0392B", mid: "#F2F2F2",
+      grid: "#CCCCCC", lo: mixHex("#FFFFFF", hi, 0.30), hi, down: ok(pal.negative?.value) ?? "#C0392B", mid: "#F2F2F2",
       up: ok(pal.positive?.value) ?? hi, empty: "#E8E8E8", ring: "#2980B9" };
   }
 
@@ -1848,6 +1850,13 @@ export class Visual implements IVisual {
     let lastKey = "";
     this.svg.addEventListener("mousemove", (e: MouseEvent) => {
       const p = this.formatMode ? undefined : this._points.get(this.keyFromEvent(e));   // en modo formato, sin tooltip
+      if (!p && !this.formatMode && (e.target as Element)?.closest?.("[data-empty]")) {
+        // Casilla sin datos: lo dice, para que no se confunda con una de valor bajo (Tino, 01-12-2026).
+        const args = { coordinates: [e.clientX, e.clientY], isTouchEvent: false, dataItems: [{ displayName: this.t("UI_TtNoData", "No data"), value: "" }], identities: [] };
+        if (lastKey !== "(vacía)") { this.tooltipSvc.show(args); lastKey = "(vacía)"; }
+        else this.tooltipSvc.move(args);
+        return;
+      }
       if (!p) {
         if (lastKey) { this.tooltipSvc.hide({ immediately: false, isTouchEvent: false }); lastKey = ""; }
         return;
