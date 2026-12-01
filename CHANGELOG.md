@@ -7,7 +7,7 @@ This project follows the Power BI custom visual four-part versioning scheme
 
 ---
 
-## [1.3.1.0] — unreleased
+## [1.3.1.0] — 2026-12-01
 
 ### Fixed
 - **Buying Pro did not turn Pro on.** The visual checked for the plan `tile-grid-map-pro-tcviz` while the offer sold
