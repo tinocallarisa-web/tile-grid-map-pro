@@ -1161,9 +1161,6 @@ export class Visual implements IVisual {
         if (!b) {
           const vacia = makeShape(cx, cy, fullW, fullH, noData);
           vacia.setAttribute("data-empty", "1");
-          // Sin borde: con "Show Cell Borders" el contorno de cientos de casillas vacías formaba una malla que tapaba
-          // los datos y obligaba a hacer zoom (Tino, 01-12-2026). El borde es para separar teselas con dato.
-          if (!this.isHC) { vacia.setAttribute("stroke", "none"); vacia.setAttribute("stroke-width", "0"); }
           rects.appendChild(vacia);
           continue;
         }
