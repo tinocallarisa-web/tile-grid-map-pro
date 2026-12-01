@@ -706,6 +706,7 @@ export class Visual implements IVisual {
     const resaltadas = this.filasResaltadas(dataView);
     this._hayResaltado = resaltadas !== null;
     const claveFila = (row: powerbi.DataViewTableRow) => [latIdx, lngIdx, labelIdx, catIdx].map(i => i >= 0 ? String(row[i] ?? "") : "").join("|");
+    const idsCat = this.identidadesCategoricas(dataView);
 
     const stats: ScanStats = { total: allRows.length, used: 0, blankCoords: 0, outside: 0, snapped: 0, capped: allRows.length >= ROW_CAP };
     const buckets = new Map<string, Bucket>();
@@ -738,7 +739,10 @@ export class Visual implements IVisual {
         b.rowCount++;
         stats.used++;
         if (resaltadas && resaltadas.has(claveFila(row))) b.hl = true;
-        b.selIds.push(this.host.createSelectionIdBuilder().withTable(table, rowIdx).createSelectionId());
+        const ci = idsCat?.indice.get(claveFila(row));
+        b.selIds.push(ci !== undefined
+          ? this.host.createSelectionIdBuilder().withCategory(idsCat!.columna, ci).createSelectionId()
+          : this.host.createSelectionIdBuilder().withTable(table, rowIdx).createSelectionId());
 
         const val = valIdx >= 0 ? toNumber(row[valIdx]) : NaN;
         if (!isNaN(val)) b.values.push(val);
@@ -800,6 +804,27 @@ export class Visual implements IVisual {
     }
     // Un resaltado que no coincide con ninguna fila del mapa lo atenúa entero (antes salía todo a color).
     return out;
+  }
+
+  /**
+   * Identidad de cada fila desde la vista CATEGÓRICA (latitud|longitud|etiqueta|categoría → índice). En Desktop la
+   * vista de tabla llega sin identidades por fila: con withTable todas las teselas tenían la misma, Power BI tomaba el
+   * clic en otra tesela como volver a pulsar la misma y deseleccionaba (A sí, B no, C sí; Tino, 01-12-2026). Se cruza
+   * por valores, como el resaltado, porque las dos vistas no garantizan el mismo orden. null si no hay identidades.
+   */
+  private identidadesCategoricas(dataView: DataView): { columna: powerbi.DataViewCategoryColumn; indice: Map<string, number> } | null {
+    const cat = dataView.categorical;
+    const cats = cat?.categories;
+    if (!cats?.length || !cats[0].identity?.length) return null;
+    const porRol = (rol: string) => cats.find(c => c.source.roles?.[rol]);
+    const cols = ["latitude", "longitude", "label", "category"].map(porRol);
+    const indice = new Map<string, number>();
+    const n = cats[0].values.length;
+    for (let i = 0; i < n; i++) {
+      const k = cols.map(c => c ? String(c.values[i] ?? "") : "").join("|");
+      if (!indice.has(k)) indice.set(k, i);
+    }
+    return { columna: cats[0], indice };
   }
 
   /** Aggregation implied by the field well ("Sum of", "Average of", …). */
