@@ -6,6 +6,7 @@ import { FormattingSettingsService } from "powerbi-visuals-utils-formattingmodel
 import { valueFormatter } from "powerbi-visuals-utils-formattingutils";
 import { createProWatermark, renderProWatermark } from "./comun/watermark";
 import { STRINGS } from "./strings";
+import { FONT_STACK, fontStack, ptToPx, TEXT_DEFAULTS } from "./comun/tipografia";
 import {
   HtmlSubSelectableClass, HtmlSubSelectionHelper, SubSelectableDisplayNameAttribute,
   SubSelectableObjectNameAttribute, SubSelectableTypeAttribute,
@@ -35,6 +36,11 @@ import VisualTooltipDataItem    = powerbi.extensibility.VisualTooltipDataItem;
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const SP_IDENTIFIER  = "tile-grid-map-pro-tcviz";
+/**
+ * Planes que dan el Pro. Hasta la 1.3 solo se aceptaba SP_IDENTIFIER, pero la oferta vendía el plan
+ * "tile-grid-map-pro": quien compraba se quedaba en Free (verificado en el catálogo el 24-11-2026). Se aceptan los dos.
+ */
+const PLAN_IDS = [SP_IDENTIFIER, "tile-grid-map-pro"];
 const FREE_ROW_LIMIT = 500;
 const ROW_CAP        = 30000;           // dataReductionAlgorithm in capabilities.json
 const MAX_TOPO_CHARS = 5 * 1024 * 1024; // persisted in the .pbix: keep it bounded
@@ -249,7 +255,7 @@ export class Visual implements IVisual {
     this.container = options.element;
     this.container.style.position   = "relative";
     this.container.style.overflow   = "hidden";
-    this.container.style.fontFamily = "'Segoe UI', system-ui, sans-serif";
+    this.container.style.fontFamily = FONT_STACK;
     this.container.tabIndex = 0;
     this.container.setAttribute("role", "application");
     this.container.setAttribute("aria-label", "Tile Grid Map Pro");
@@ -303,7 +309,7 @@ export class Visual implements IVisual {
         this.licenseInfoAvailable = result?.isLicenseInfoAvailable !== false;
         // ServicePlanState: Active = 1, Warning = 2 (payment grace period). Both usable.
         const pro = (result?.plans ?? []).some(p =>
-          matchesPlan(p.spIdentifier, SP_IDENTIFIER) &&
+          PLAN_IDS.some(id => matchesPlan(p.spIdentifier, id)) &&
           ((p.state as unknown as number) === 1 || (p.state as unknown as number) === 2));
         this.licenseResolved = true;
         this.applyLicense(pro);
@@ -1068,7 +1074,7 @@ export class Visual implements IVisual {
     const gap = base >= 6 ? Math.max(1, Math.floor(base * 0.08)) : 0;
     const showLabels = ms.showLabels.value;
     const showEmpty = ms.showEmptyCells.value;
-    const fontSize = Math.min(Number(ms.labelFontSize.value) || 8, base * 0.4);
+    const fontSize = Math.min(ptToPx(Number(ms.labelFontSize.value) || TEXT_DEFAULTS.dataLabel), base * 0.4);   // pt del panel → px
     const minLabel = Number(ms.labelMinTileSize.value) || 20;
     const labelContent = String(ms.labelContent.value || "auto");
 
@@ -1169,6 +1175,7 @@ export class Visual implements IVisual {
             const t = document.createElementNS(ns, "text");
             t.setAttribute("x", cx.toFixed(1)); t.setAttribute("y", (cy + l.dy).toFixed(1));
             t.setAttribute("text-anchor", "middle"); t.setAttribute("dominant-baseline", "middle");
+            // tipografia: px (l.fs ya sale de ptToPx)
             t.setAttribute("font-size", l.fs.toFixed(1)); t.setAttribute("fill", textColor);
             t.setAttribute("font-weight", l.peso);
             t.style.pointerEvents = "none"; t.style.userSelect = "none";
@@ -1670,8 +1677,9 @@ export class Visual implements IVisual {
     const size = Number(lg.fontSize.value);
     return {
       color: this.isHC ? this.hcFg : (lg.fontColor.value?.value ?? "#555555"),
-      size: this.fz(Number.isFinite(size) ? Math.max(8, Math.min(24, size)) : 10),
-      family: String(lg.fontFamily.value || "Segoe UI, sans-serif"),
+      // pt del panel → px antes de fz(); nunca por debajo de 8 px
+      size: this.fz(Math.max(8, ptToPx(Number.isFinite(size) && size > 0 ? Math.min(18, size) : TEXT_DEFAULTS.legend))),
+      family: fontStack(lg.fontFamily.value),
     };
   }
 
@@ -1720,6 +1728,7 @@ export class Visual implements IVisual {
     const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
     if (family) t.setAttribute("font-family", family);
     t.setAttribute("x", String(x)); t.setAttribute("y", String(y));
+    // tipografia: px (size llega en px, ya pasado por fz())
     t.setAttribute("text-anchor", anchor); t.setAttribute("font-size", String(size));
     t.setAttribute("fill", color); t.style.pointerEvents = "none";
     t.textContent = text;
@@ -1763,6 +1772,15 @@ export class Visual implements IVisual {
   }
 
   // ── Interaction ───────────────────────────────────────────────────────────
+  /**
+   * Identidad del menú contextual. Una tesela que agrega varias filas no tiene una sola identidad: con la de la
+   * primera, "Incluir/Excluir" y "Obtener detalles" actuarían solo sobre esa fila. Se abre entonces sin identidad
+   * (menú del visual), como Marimekko y Treemap; con una sola fila, con la suya.
+   */
+  private idMenu(ids?: ISelectionId[]): ISelectionId {
+    return ids && ids.length === 1 ? ids[0] : ({} as ISelectionId);
+  }
+
   private keyFromEvent(e: Event): string {
     const el = (e.target as Element)?.closest?.("[data-key]");
     return el?.getAttribute("data-key") ?? "";
@@ -1785,7 +1803,7 @@ export class Visual implements IVisual {
       if (this.formatMode || !this.host.hostCapabilities.allowInteractions) return;   // en modo formato el clic elige qué formatear
       e.preventDefault();
       const p = this._points.get(this.keyFromEvent(e));
-      this.selectionManager.showContextMenu(p?.bucket.selIds[0] ?? ({} as ISelectionId), { x: e.clientX, y: e.clientY });
+      this.selectionManager.showContextMenu(this.idMenu(p?.bucket.selIds), { x: e.clientX, y: e.clientY });
     });
 
     let lastKey = "";
@@ -1855,7 +1873,7 @@ export class Visual implements IVisual {
           e.preventDefault();
           const p = this._points.get(keys[idx])!;
           const r = this.svg.getBoundingClientRect();
-          this.selectionManager.showContextMenu(p.bucket.selIds[0], { x: r.left + p.cx, y: r.top + p.cy });
+          this.selectionManager.showContextMenu(this.idMenu(p.bucket.selIds), { x: r.left + p.cx, y: r.top + p.cy });
           return;
         }
       }

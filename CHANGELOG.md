@@ -7,6 +7,21 @@ This project follows the Power BI custom visual four-part versioning scheme
 
 ---
 
+## [1.3.1.0] — unreleased
+
+### Fixed
+- **Buying Pro did not turn Pro on.** The visual checked for the plan `tile-grid-map-pro-tcviz` while the offer sold
+  the plan `tile-grid-map-pro`, so a buyer stayed on the free tier. Both plans now unlock Pro.
+- **Right-click on a tile that adds up several rows** opened the menu for the first row only, so *Include*, *Exclude*
+  and *Drill through* acted on one row of the tile. It now opens the visual's menu, as the other TCViz visuals do; a
+  tile with a single row keeps its own menu.
+
+### Changed
+- **Text sizes are in points, like the native visuals.** *Label Font Size* and the legend *Text Size* are now read in
+  pt (they were px), so the same number gives the same size as in any other visual of the report. Defaults: 9 pt for
+  labels and legend. A size you set by hand looks a third larger than before.
+- The default font is the one Power BI uses (Segoe UI, with its web font in the service and on Mac).
+
 ## [1.3.0.0] — 2026-11-22
 
 ### Added

@@ -1,4 +1,5 @@
 import { formattingSettings } from "powerbi-visuals-utils-formattingmodel";
+import { FONT_STACK, TEXT_DEFAULTS } from "./comun/tipografia";
 
 const { AutoDropdown, ToggleSwitch, NumUpDown, ColorPicker } = formattingSettings;
 type SimpleSlice = formattingSettings.SimpleSlice;
@@ -81,8 +82,8 @@ export class MapSettingsCard extends formattingSettings.SimpleCard {
     name: "labelFontSize",
     displayName: "Label Font Size",
     displayNameKey: "Visual_LabelFontSize",
-    value: 8,
-    options: { minValue: { type: powerbi.visuals.ValidatorType.Min, value: 8 }, maxValue: { type: powerbi.visuals.ValidatorType.Max, value: 14 } }
+    value: TEXT_DEFAULTS.dataLabel,   // pt, como los nativos (antes px)
+    options: { minValue: { type: powerbi.visuals.ValidatorType.Min, value: 6 }, maxValue: { type: powerbi.visuals.ValidatorType.Max, value: 18 } }
   });
 
   labelMinTileSize = new NumUpDown({
@@ -179,10 +180,10 @@ export class LegendCard extends formattingSettings.SimpleCard {
     name: "fontSize",
     displayName: "Text Size",
     displayNameKey: "Visual_TextSize",
-    value: 10,
+    value: TEXT_DEFAULTS.legend,   // pt, como los nativos (antes px)
     options: {
-      minValue: { type: powerbi.visuals.ValidatorType.Min, value: 8 },
-      maxValue: { type: powerbi.visuals.ValidatorType.Max, value: 24 },
+      minValue: { type: powerbi.visuals.ValidatorType.Min, value: 6 },
+      maxValue: { type: powerbi.visuals.ValidatorType.Max, value: 18 },
     },
   });
 
@@ -190,7 +191,7 @@ export class LegendCard extends formattingSettings.SimpleCard {
     name: "fontFamily",
     displayName: "Font",
     displayNameKey: "Visual_Font",
-    value: "Segoe UI, wf_segoe-ui_normal, helvetica, arial, sans-serif",
+    value: FONT_STACK,
   });
 
   slices: SimpleSlice[] = [this.showLegend, this.legendPosition, this.fontFamily, this.fontSize, this.fontColor];
