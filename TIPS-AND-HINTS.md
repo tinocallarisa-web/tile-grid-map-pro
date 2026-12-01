@@ -1,7 +1,13 @@
 # Tile Grid Map Pro — Tips & Hints
-**Version 1.3.0.0 · Free and Pro · tcviz.com**
+**Version 1.3.1.0 · Free and Pro · tcviz.com**
 
 ---
+
+## What's new in 1.3.1.0
+
+- **Empty cells** — hover one: *No data*. A click on it no longer clears your selection.
+- **Sizes in points** — Label Font Size and legend Text Size work like in the native visuals (9 pt by default).
+- **Clearer map** — the lightest colour no longer looks like an empty cell; squares and hexagons are sharper.
 
 ## What's new in 1.3.0.0
 

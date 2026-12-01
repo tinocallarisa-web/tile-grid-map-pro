@@ -1,19 +1,16 @@
-Tile Grid Map Pro v1.3.0.0 - GUID tileGridMapProTCViz1234567890
+Tile Grid Map Pro v1.3.1.0 - GUID tileGridMapProTCViz1234567890
 Source: github.com/tinocallarisa-web/tile-grid-map-pro/tree/certification
 Support: tinocallarisa-web.github.io/tile-grid-map-pro/support.html
 
-WHAT CHANGED IN 1.3.0.0
-1. Legend range: click a legend entry or drag on the gradient; tiles outside dim.
-   Map only: no filter, not persisted.
-2. Target role (Pro): tile colour = (Value-Target)/|Target|, symmetric diverging scale.
-3. Label Content: value, name, or name and value. Style template: Report theme + 6 Pro.
-4. supportsHighlight: table + categorical in one mapping.
-5. On-object formatting (onobjectutils): tiles, labels, legend. In format mode a click
-   selects what to format and never filters.
-6. 12 languages; on-canvas text also in the bundle.
-7. Model format strings. Fixed: internal repaints sent extra rendering events; now
-   exactly one start/finish per update.
-8. ESLint 10, tools 7.2.1, API 5.11.1, audit 0.
+WHAT CHANGED IN 1.3.1.0 (fixes; no change to privileges or the Free/Pro split)
+1. Licence: Pro for either plan of the offer (tile-grid-map-pro-tcviz or
+   tile-grid-map-pro); before, buying the second one left Free.
+2. Selection: a click on an empty cell (no rows) no longer clears it; hover says
+   "No data". The whole cell of a tile selects it.
+3. Context menu: a tile of several rows opens it without identity (visual menu).
+4. Sizes in pt (ptToPx), Power BI font stack; grid on whole pixels; ramp start.
+1.3.0.0 added: legend range, Target (Pro), Label Content, styles, highlight,
+on-object, 12 languages, one start/finish per update.
 
 TESTING FREE (no licence)
 1. Sample .pbix: Latitude, Longitude, Value (Label, Tooltips, Category optional).
@@ -33,7 +30,7 @@ PRIVACY: no network calls, telemetry or storage. privileges []. TopoJSON only by
 drop (FileReader). No innerHTML in own code. Interactions gated on hostCapabilities.allowInteractions.
 
 LICENSING: getAvailableServicePlans. Pro when spIdentifier (full Service ID) ends with
-".tile-grid-map-pro-tcviz" and state is Active or Warning. isLicenseUnsupportedEnv and
+".tile-grid-map-pro-tcviz" or ".tile-grid-map-pro" and state is Active or Warning. isLicenseUnsupportedEnv and
 isLicenseInfoAvailable honoured.
 
 FREE: maps, 500 rows, square tiles, Report theme, legend range, label content, rules,

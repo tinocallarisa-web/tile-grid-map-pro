@@ -1,4 +1,9 @@
-# AppSource listing copy — Tile Grid Map Pro v1.3.0.0
+# AppSource listing copy — Tile Grid Map Pro v1.3.1.0
+
+**1.3.1.0 does not change the description**: fixes (Pro activation with both plans, selection on empty cells,
+ramp, pixel grid, sizes in pt). Only the certification notes are pasted again (the field empties on every submission).
+The 1.3.0.0 notes below still apply.
+
 
 Copy ready to paste into Partner Center, English only. **The marketplace description is the
 documentation most people read** — update it on every release.

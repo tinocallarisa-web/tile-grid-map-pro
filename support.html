@@ -55,7 +55,7 @@
 
   <h1>Support — Tile Grid <span>Map Pro</span></h1>
   <p class="lead">Published by <strong>TCViz</strong> &nbsp;·&nbsp;
-    <a href="mailto:support@tcviz.com">support@tcviz.com</a> &nbsp;·&nbsp; Version 1.3.0.0
+    <a href="mailto:support@tcviz.com">support@tcviz.com</a> &nbsp;·&nbsp; Version 1.3.1.0
     &nbsp;·&nbsp; Documentation updated 22 November 2026</p>
 
   <h2>Video walkthrough</h2>
@@ -86,6 +86,17 @@
     contains it. Coastal points that fall just off the land mask are snapped to the
     nearest land cell within 3 cells.
   </div>
+
+  <h2>What's new in 1.3.1</h2>
+  <ul>
+    <li><strong>Buying Pro turns Pro on</strong> with either of the offer's plans.</li>
+    <li><strong>Selecting</strong>: a click on an empty cell no longer clears the selection (hover it: <em>No data</em>);
+        the whole cell of a tile selects it, even a small circle.</li>
+    <li><strong>Colour</strong>: the lightest colour of the default ramp no longer looks like an empty cell.</li>
+    <li><strong>Text sizes in points</strong>, like the native visuals (labels and legend, 9 pt by default); the
+        default font is Power BI's.</li>
+    <li>Sharper squares and hexagons; right-click on a tile of several rows opens the visual's menu.</li>
+  </ul>
 
   <h2>What's new in 1.3</h2>
   <ul>
@@ -226,7 +237,7 @@
      in the range and what share of the total they add up to (the share is shown for Sum and Count). Click the same
      entry again, or click the gradient without dragging, to clear it. The range only affects the map: it does not
      filter the report and it is not saved with it. It is not available while formatting on the canvas.</p>
-  <p>Position (Top or Bottom), Font, Text Size (8–24) and Text Color are set in Format → Legend.</p>
+  <p>Position (Top or Bottom), Font, Text Size (6–18 pt) and Text Color are set in Format → Legend.</p>
 
   <h3>10. Size <span class="badge">Pro</span></h3>
   <ul>
@@ -256,7 +267,7 @@
         <li><em>Name and value</em>: the name above (slightly smaller) and the value below, like the tile maps in
             newspapers. When both lines do not fit, the value is kept (or the name, if the value does not fit).</li>
         <li>The name is the tile's first <strong>Label</strong>. Labels are never smaller than 8 px (Label Font Size
-            8–14) and never wider than their tile: what does not fit is not drawn. Tile labels are not drawn on
+            6–18 pt) and never wider than their tile: what does not fit is not drawn. Tile labels are not drawn on
             Custom TopoJSON regions.</li>
       </ul>
     </li>
@@ -269,7 +280,8 @@
   <ul>
     <li>Click a tile to filter the other visuals; the rest dim. Click the same tile again, or
         click the background, to clear.</li>
-    <li>Ctrl+click adds or removes tiles. Right-click opens the Power BI context menu.</li>
+    <li>Ctrl+click adds or removes tiles. Right-click opens the Power BI context menu (on a tile that adds up
+        several rows, the visual's menu). A click on an empty cell does nothing.</li>
     <li><strong>Highlighting:</strong> click a bar or a slice in another visual and the map keeps every tile in place,
         showing the matching ones in full colour and dimming the rest, like the built-in visuals. It needs a measure in
         Value, Size, Target or Tooltips. A highlight that matches no tile dims the whole map.</li>
@@ -424,7 +436,7 @@
   <table>
     <tr><th>Section</th><th>Options</th></tr>
     <tr><td><strong>Style template</strong></td><td>Template (Report theme · Boardroom · Ledger · Editorial · Signal · Aurora · Terrace — the six styles are Pro)</td></tr>
-    <tr><td><strong>Map Settings</strong></td><td>Country / Region · Tile Shape · Correct Latitude Distortion · Value Aggregation · Show Empty Cells · Show Cell Labels · Label Content · Label Font Size (8–14) · Label Min Tile Size (8–60 px) · Decimal Places (0–6)</td></tr>
+    <tr><td><strong>Map Settings</strong></td><td>Country / Region · Tile Shape · Correct Latitude Distortion · Value Aggregation · Show Empty Cells · Show Cell Labels · Label Content · Label Font Size (6–18 pt) · Label Min Tile Size (8–60 px) · Decimal Places (0–6)</td></tr>
     <tr><td><strong>Color Scale</strong></td><td>Scale Type (Sequential · Quantile (Pro) · Diverging (Pro) · Categorical (Pro)) · Color Min / Mid / Max (Pro) · No Data Color</td></tr>
     <tr><td><strong>Conditional Formatting</strong></td><td>Enable Rules (switch in the card header) · Rule 1 (operator) · Rule 2 (between range) · Rule 3 (operator, default &gt; 100)</td></tr>
     <tr><td><strong>Accessibility</strong></td><td>Show Cell Borders · Border Color · Border Width (0.1–3, a maximum) · Selected Ring Color · Selected Ring Width (1–5)</td></tr>

@@ -5,14 +5,14 @@
 > El campo se borra en cada reenvío: hay que volver a pegarlo.
 
 **Visual GUID:** `tileGridMapProTCViz1234567890`
-**Version:** 1.3.0.0
-**Plan ID / spIdentifier:** `tile-grid-map-pro-tcviz` (Service ID completo `publisher.offer.plan`, se acepta por sufijo)
+**Version:** 1.3.1.0
+**Plan ID / spIdentifier:** `tile-grid-map-pro-tcviz` o `tile-grid-map-pro` (Service ID completo `publisher.offer.plan`, se acepta por sufijo; desde 1.3.1.0 los dos)
 **Demo video:** https://www.youtube.com/watch?v=iCXAk3kI9nE
 
 ---
 
 ```
-Tile Grid Map Pro v1.3.0.0 - GUID tileGridMapProTCViz1234567890
+Tile Grid Map Pro v1.3.1.0 - GUID tileGridMapProTCViz1234567890
 
 Source code (certification branch):
 https://github.com/tinocallarisa-web/tile-grid-map-pro/tree/certification
@@ -23,6 +23,21 @@ Support:        https://tinocallarisa-web.github.io/tile-grid-map-pro/support.ht
 
 Demo / onboarding video:
 https://www.youtube.com/watch?v=iCXAk3kI9nE
+
+------------------------------------------------------------------
+WHAT CHANGED IN 1.3.1.0 (fixes; privileges and Free/Pro unchanged)
+------------------------------------------------------------------
+1. LICENCE. Pro is granted for either plan of the offer: the Service ID ends with
+   ".tile-grid-map-pro-tcviz" or ".tile-grid-map-pro". Before, a buyer of the
+   second plan stayed on the free tier.
+2. SELECTION. A click on an empty cell (a land cell with no rows) does nothing; it
+   used to clear the selection. Hovering it shows "No data". A click anywhere in a
+   tile's cell selects that tile, even when the shape is smaller (circles, Size).
+3. CONTEXT MENU. On a tile that adds up several rows, showContextMenu is called
+   without identity (visual menu), so Include/Exclude never act on one row only.
+4. Text sizes in points (ptToPx), Power BI font stack, grid snapped to whole pixels,
+   default ramp starting at a visible tint. The dashed focus ring shows only with
+   the keyboard.
 
 ------------------------------------------------------------------
 WHAT CHANGED IN 1.3.0.0
@@ -80,7 +95,7 @@ server is contacted and no licence data leaves the Power BI environment.
   blocked. The visual starts Free and repaints when the licence arrives
   (including rebuilding the row cache so Pro gets all rows).
 - A plan counts as Pro when its spIdentifier (the full Service ID,
-  publisher.offer.plan) ends with ".tile-grid-map-pro-tcviz" and its state is
+  publisher.offer.plan) ends with ".tile-grid-map-pro-tcviz" or ".tile-grid-map-pro" and its state is
   Active (1) or Warning (2, payment grace). The 30-day trial is Pro.
 - isLicenseUnsupportedEnv and isLicenseInfoAvailable are honoured: where
   licensing is unsupported (Publish to Web, embed, export) or the licence
@@ -221,7 +236,7 @@ TESTING INSTRUCTIONS
 
 ## Checklist antes de enviar
 
-- [ ] Versión `1.3.0.0` en `pbiviz.json` y `1.3.0` en `package.json` (3 dígitos)
+- [ ] Versión `1.3.1.0` en `pbiviz.json` y `1.3.1` en `package.json` (3 dígitos)
 - [ ] GUID `tileGridMapProTCViz1234567890` (sin sufijo)
 - [ ] `isPro` resuelto por `licenseManager` (no forzado a `true`)
 - [ ] Sin instrumentación de debug ni marcadores de build
