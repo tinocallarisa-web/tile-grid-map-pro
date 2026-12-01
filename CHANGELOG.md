@@ -19,6 +19,8 @@ This project follows the Power BI custom visual four-part versioning scheme
 - **Low values looked like empty cells.** The lightest colour of the default ramp was almost the grey of the cells
   without data, so with skewed data (a few large values) the map looked empty. The ramp now starts at a visible tint
   in every style; colours you set yourself do not change.
+- **Square and hexagon tiles looked blurred.** The grid step had decimals (13.1 px), so the gap between tiles was
+  1 or 2 px and the edges were soft. The grid now sits on whole pixels: even gaps and sharp edges.
 - **Right-click on a tile that adds up several rows** opened the menu for the first row only, so *Include*, *Exclude*
   and *Drill through* acted on one row of the tile. It now opens the visual's menu, as the other TCViz visuals do; a
   tile with a single row keeps its own menu.

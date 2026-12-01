@@ -1068,16 +1068,19 @@ export class Visual implements IVisual {
       ? Math.min(2.5, Math.max(0.4, grid.bbox.cell_h / (grid.bbox.cell_w * Math.cos(midLat * Math.PI / 180))))
       : 1;
     const colSpan = grid.cols + (hex ? 0.5 : 0);
-    const pitchX = Math.min(vp.width / colSpan, drawH / (grid.rows * ratio));
-    const pitchY = pitchX * ratio;
+    // Rejilla en píxeles enteros: con un paso de 13,1 px el navegador reparte la fracción y el hueco entre teselas sale
+    // de 1 o 2 px y con bordes difusos; los cuadrados y hexágonos se veían «poco definidos» (Tino, 01-12-2026).
+    const pitch0 = Math.min(vp.width / colSpan, drawH / (grid.rows * ratio));
+    const pitchX = pitch0 >= 6 ? Math.floor(pitch0) : pitch0;
+    const pitchY = ratio === 1 ? pitchX : pitchX * ratio;
     this._hitX = pitchX / 2; this._hitY = pitchY / 2;
 
     if (pitchX < 2 || pitchY < 2) {
       this.renderStatus(vp, status.length ? status : [this.t("UI_Enlarge", "Enlarge the visual to see the map.")]);
       return;
     }
-    const offX = (vp.width - colSpan * pitchX) / 2;
-    const offY = drawTop + (drawH - grid.rows * pitchY) / 2;
+    const offX = Math.round((vp.width - colSpan * pitchX) / 2);
+    const offY = Math.round(drawTop + (drawH - grid.rows * pitchY) / 2);
 
     const base = Math.min(pitchX, pitchY);
     const gap = base >= 6 ? Math.max(1, Math.floor(base * 0.08)) : 0;
